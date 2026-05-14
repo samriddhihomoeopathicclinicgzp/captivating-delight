@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Samriddhi Homoeopathic Clinic</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --gold:#ffd54f;
+  --gold2:#ffca28;
+  --dark:#04111f;
+  --dark2:#071b2d;
+  --dark3:#0b2742;
+  --white:#ffffff;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+  radial-gradient(circle at top left,#12355b 0%,transparent 30%),
+  radial-gradient(circle at bottom right,#3a2b00 0%,transparent 30%),
+  linear-gradient(145deg,#020b16,#071523,#0b1e34);
+
+  min-height:100vh;
+  overflow-x:hidden;
+  color:white;
+  position:relative;
+}
+
+/* =========================
+   FLOATING LIGHTS
+========================= */
+
+body::before,
+body::after{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(90px);
+  z-index:-1;
+}
+
+body::before{
+  top:-200px;
+  left:-150px;
+  background:rgba(255,215,0,0.12);
+  animation:float1 10s ease-in-out infinite;
+}
+
+body::after{
+  bottom:-220px;
+  right:-180px;
+  background:rgba(0,140,255,0.14);
+  animation:float2 12s ease-in-out infinite;
+}
+
+@keyframes float1{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(40px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes float2{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-40px);}
+  100%{transform:translateY(0);}
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+  width:100%;
+  padding:28px 18px;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+
+  text-align:center;
+
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:-1px;
+
+  background:linear-gradient(90deg,#fff,#ffd54f,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:0 0 30px rgba(255,215,0,0.3);
+}
+
+.subtitle{
+  margin-top:6px;
+  color:rgba(255,255,255,0.65);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1px;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  padding:28px 16px 60px;
+}
+
+.container{
+
+  width:100%;
+  max-width:430px;
+
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(22px);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:34px;
+
+  padding:30px 22px;
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,0.45),
+  inset 0 1px 0 rgba(255,255,255,0.06);
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* glowing border */
+.container::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  padding:1px;
+  border-radius:34px;
+
+  background:
+  linear-gradient(
+    140deg,
+    rgba(255,255,255,0.15),
+    rgba(255,215,0,0.22),
+    rgba(255,255,255,0.05)
+  );
+
+  -webkit-mask:
+  linear-gradient(#fff 0 0) content-box,
+  linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen{
+  animation:fade .35s ease;
+}
+
+.hidden{
+  display:none;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(12px) scale(.98);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   HEADING
+========================= */
+
+h2{
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:24px;
+  letter-spacing:-0.5px;
+
+  background:linear-gradient(90deg,#ffffff,#ffe082);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+  width:100%;
+  border:none;
+  outline:none;
+  cursor:pointer;
+
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  font-weight:700;
+
+  padding:17px 18px;
+  margin:10px 0;
+
+  border-radius:22px;
+
+  transition:.28s ease;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* shine effect */
+button::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:100%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.28),
+    transparent
+  );
+
+  transition:.6s;
+}
+
+button:hover::before{
+  left:120%;
+}
+
+/* primary */
+button:not(.navbtn){
+
+  background:
+  linear-gradient(
+    135deg,
+    #ffd54f,
+    #ffca28
+  );
+
+  color:#091321;
+
+  box-shadow:
+  0 10px 25px rgba(255,202,40,0.35),
+  inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+button:not(.navbtn):hover{
+  transform:translateY(-3px) scale(1.02);
+
+  box-shadow:
+  0 18px 35px rgba(255,202,40,0.45),
+  0 0 20px rgba(255,202,40,0.22);
+}
+
+/* navigation */
+.navbtn{
+
+  background:rgba(255,255,255,0.06);
+  color:white;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.navbtn:hover{
+  background:rgba(255,255,255,0.1);
+  transform:translateY(-2px);
+}
+
+/* click */
+button:active{
+  transform:scale(.98);
+}
+
+/* =========================
+   REMEDY BOX
+========================= */
+
+.remedy{
+
+  margin-top:14px;
+
+  background:
+  linear-gradient(
+    145deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.03)
+  );
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:26px;
+
+  padding:22px;
+
+  font-size:17px;
+  line-height:34px;
+  font-weight:700;
+
+  color:#ffe082;
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+  inset 0 1px 0 rgba(255,255,255,0.05),
+  0 10px 25px rgba(0,0,0,0.25);
+
+  animation:glow 4s ease-in-out infinite;
+}
+
+@keyframes glow{
+  0%{
+    box-shadow:
+    0 0 0 rgba(255,215,0,0);
+  }
+
+  50%{
+    box-shadow:
+    0 0 25px rgba(255,215,0,0.12);
+  }
+
+  100%{
+    box-shadow:
+    0 0 0 rgba(255,215,0,0);
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+  margin-top:24px;
+  font-size:12px;
+  color:rgba(255,255,255,0.45);
+  letter-spacing:.5px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+
+  .container{
+    border-radius:28px;
+    padding:24px 18px;
+  }
+
+  h2{
+    font-size:22px;
+  }
+
+  button{
+    padding:16px;
+    border-radius:20px;
+  }
+
+  .remedy{
+    font-size:16px;
+    line-height:32px;
+  }
+
+}
+
+</style>
+
+<script>
+
+function show(id){
+
+  document
+  .querySelectorAll(".screen")
+  .forEach(s => s.classList.add("hidden"));
+
+  document
+  .getElementById(id)
+  .classList.remove("hidden");
+
+}
+
+</script>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Samriddhi Homoeopathic Clinic
+</div>
+
+<div class="subtitle">
+PREMIUM HOMOEOPATHIC ANALYSIS SYSTEM
+</div>
+
+</header>
+
+<div class="wrapper">
+
+<div class="container">
+
+<!-- START -->
+<div id="start" class="screen">
+
+<h2>Activity Change</h2>
+
+<button onclick="show('decreased')">
+DECREASED
+</button>
+
+<button onclick="show('increased')">
+INCREASED
+</button>
+
+<button onclick="show('nochange')">
+NO CHANGE
+</button>
+
+</div>
+
+<!-- DECREASED -->
+<div id="decreased" class="screen hidden">
+
+<h2>Select Condition</h2>
+
+<button onclick="show('sleep')">
+Sleep Overpowering
+</button>
+
+<button onclick="show('dullness')">
+Dullness
+</button>
+
+<button class="navbtn" onclick="show('start')">
+Back
+</button>
+
+</div>
+
+<div id="sleep" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Opium<br>
+Ant-Tart<br>
+Nux-Mos
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="dullness" class="screen hidden">
+
+<h2>Patient Nature</h2>
+
+<button onclick="show('chilly1')">
+Chilly
+</button>
+
+<button onclick="show('hot1')">
+Hot
+</button>
+
+<button class="navbtn" onclick="show('decreased')">
+Back
+</button>
+
+</div>
+
+<div id="chilly1" class="screen hidden">
+
+<h2>Thirst</h2>
+
+<button onclick="show('thirstless1')">
+Thirstless
+</button>
+
+<button onclick="show('thirsty1')">
+Thirsty
+</button>
+
+<button class="navbtn" onclick="show('dullness')">
+Back
+</button>
+
+</div>
+
+<div id="thirstless1" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Sepia<br>
+Gelsemium<br>
+Ignatia<br>
+Staphysagria<br>
+Ipecac<br>
+Nat Carb<br>
+China<br>
+Arsenic
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="thirsty1" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Nux Vomica<br>
+Eup Perf<br>
+Phosphorus<br>
+Calc Carb<br>
+Belladonna<br>
+China<br>
+Silicea<br>
+Hyoscyamus
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="hot1" class="screen hidden">
+
+<h2>Thirst</h2>
+
+<button onclick="show('thirstless2')">
+Thirstless
+</button>
+
+<button onclick="show('thirsty2')">
+Thirsty
+</button>
+
+<button class="navbtn" onclick="show('dullness')">
+Back
+</button>
+
+</div>
+
+<div id="thirstless2" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Pulsatilla<br>
+Bryonia<br>
+Apis<br>
+Lachesis<br>
+Sulphur<br>
+Lycopodium<br>
+Thuja<br>
+Opium<br>
+Carbo Veg
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="thirsty2" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Bryonia<br>
+Nat Mur<br>
+Sulphur<br>
+Lycopodium<br>
+Apis<br>
+Merc Sol
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<!-- INCREASED -->
+<div id="increased" class="screen hidden">
+
+<h2>Select Condition</h2>
+
+<button onclick="show('restless')">
+Physical Restlessness
+</button>
+
+<button onclick="show('anxiety')">
+Mental Anxiety
+</button>
+
+<button class="navbtn" onclick="show('start')">
+Back
+</button>
+
+</div>
+
+<div id="restless" class="screen hidden">
+
+<h2>Patient Nature</h2>
+
+<button onclick="show('chilly2')">
+Chilly
+</button>
+
+<button onclick="show('hot2')">
+Hot
+</button>
+
+<button class="navbtn" onclick="show('increased')">
+Back
+</button>
+
+</div>
+
+<div id="chilly2" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Rhus Tox<br>
+Tarentula
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="hot2" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Kali Sulph<br>
+Merc Sol<br>
+Tarentula
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="anxiety" class="screen hidden">
+
+<h2>Thirst</h2>
+
+<button onclick="show('thirstless3')">
+Thirstless
+</button>
+
+<button onclick="show('thirsty3')">
+Thirsty
+</button>
+
+<button class="navbtn" onclick="show('increased')">
+Back
+</button>
+
+</div>
+
+<div id="thirstless3" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Arsenicum<br>
+Cina<br>
+China
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<div id="thirsty3" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Nux Vomica<br>
+Chamomilla<br>
+Bar Carb<br>
+Ferrum<br>
+China
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+
+<!-- NO CHANGE -->
+<div id="nochange" class="screen hidden">
+
+<h2>Suggested Remedies</h2>
+
+<div class="remedy">
+Opium<br>
+Nat Mur<br>
+Silicea
+</div>
+
+<button class="navbtn" onclick="show('start')">
+Restart
+</button>
+
+</div>
+</div>
+</div>
+
+</body>
+</html>
